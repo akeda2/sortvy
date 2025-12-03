@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Context menu for all files ("*") for current user
+[HKEY_CURRENT_USER\Software\Classes\*\shell\sortvy]
+@="Open in sortvy"
+"Icon"="\"%USERPROFILE%\\sortvy\\sortvy.exe\""
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\sortvy\command]
+@="\"%USERPROFILE%\\sortvy\\sortvy.exe\" \"%V\""

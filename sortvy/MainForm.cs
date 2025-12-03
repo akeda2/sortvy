@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -12,10 +14,31 @@ namespace FileOrderer
         private const string ReorderFormat = "FileOrderer-ReorderItems";
         private bool showFullPath = false;
 
+        // Holds the items for the current internal drag, instead of putting them in DataObject
+        private static ListViewItem[]? _draggedItems;
+
+        // Files passed on the command line
+        private readonly string[]? _startupFiles;
+
         public MainForm()
         {
             InitializeComponent();
-            this.Load += (_, __) => AutoSizeColumn();
+            this.Load += MainForm_Load;
+        }
+
+        public MainForm(string[]? startupFiles) : this()
+        {
+            _startupFiles = startupFiles;
+        }
+
+        private void MainForm_Load(object? sender, EventArgs e)
+        {
+            AutoSizeColumn();
+
+            if (_startupFiles != null && _startupFiles.Length > 0)
+            {
+                AddFiles(_startupFiles);
+            }
         }
 
         // Column sizing
@@ -49,22 +72,33 @@ namespace FileOrderer
         {
             if (listViewFiles.SelectedItems.Count == 0) return;
 
-            var items = listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray();
-            var paths = new StringCollection();
+            // Store dragged items in a static field, not in the DataObject
+            _draggedItems = listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray();
 
-            foreach (var item in items)
+            var paths = new StringCollection();
+            foreach (var item in _draggedItems)
             {
                 if (item.Tag is string p)
                     paths.Add(p);
             }
 
-            if (paths.Count == 0) return;
+            if (paths.Count == 0)
+            {
+                _draggedItems = null;
+                return;
+            }
 
             var data = new DataObject();
-            data.SetData(ReorderFormat, items);   // internal move
-            data.SetFileDropList(paths);          // external drop
+
+            // Only store a simple marker in the DataObject for internal reordering.
+            data.SetData(ReorderFormat, true);
+
+            // External drop still uses FileDrop
+            data.SetFileDropList(paths);
 
             DoDragDrop(data, DragDropEffects.Move | DragDropEffects.Copy);
+
+            // Drag finished; _draggedItems will be overwritten next time.
         }
 
         private void listViewFiles_DragEnter(object sender, DragEventArgs e)
@@ -82,12 +116,18 @@ namespace FileOrderer
 
         private void listViewFiles_DragDrop(object sender, DragEventArgs e)
         {
+            // Internal reordering
             if (e.Data.GetDataPresent(ReorderFormat))
             {
-                PerformInternalReorder(e);
+                if (_draggedItems != null)
+                {
+                    PerformInternalReorder(e, _draggedItems);
+                }
+                _draggedItems = null;
                 return;
             }
 
+            // External files dragged in (from Explorer)
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
             {
                 var files = e.Data.GetData(DataFormats.FileDrop) as string[];
@@ -96,9 +136,8 @@ namespace FileOrderer
             }
         }
 
-        private void PerformInternalReorder(DragEventArgs e)
+        private void PerformInternalReorder(DragEventArgs e, ListViewItem[] dragged)
         {
-            var dragged = e.Data.GetData(ReorderFormat) as ListViewItem[];
             if (dragged == null || dragged.Length == 0) return;
 
             var pt = listViewFiles.PointToClient(new Point(e.X, e.Y));
@@ -109,13 +148,24 @@ namespace FileOrderer
             // Adjust index for items coming from before the insertion point
             var oldIndices = dragged.Select(i => i.Index).OrderBy(i => i).ToArray();
             foreach (int idx in oldIndices)
-                if (idx < insertIndex) insertIndex--;
+            {
+                if (idx < insertIndex)
+                    insertIndex--;
+            }
 
             listViewFiles.BeginUpdate();
 
+            // Remove the dragged items first
             foreach (var item in dragged)
                 listViewFiles.Items.Remove(item);
 
+            // Clamp insertIndex to valid range [0, Count]
+            if (insertIndex < 0)
+                insertIndex = 0;
+            if (insertIndex > listViewFiles.Items.Count)
+                insertIndex = listViewFiles.Items.Count;
+
+            // Insert the dragged items at the (clamped) index
             for (int i = 0; i < dragged.Length; i++)
                 listViewFiles.Items.Insert(insertIndex + i, dragged[i]);
 
@@ -155,6 +205,21 @@ namespace FileOrderer
             foreach (var item in listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray())
                 listViewFiles.Items.Remove(item);
             listViewFiles.EndUpdate();
+        }
+
+        // Ensure right-click selects the item under cursor (Explorer-like)
+
+        private void listViewFiles_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right) return;
+
+            var item = listViewFiles.GetItemAt(e.X, e.Y);
+            if (item != null && !item.Selected)
+            {
+                listViewFiles.SelectedItems.Clear();
+                item.Selected = true;
+                item.Focused = true;
+            }
         }
 
         // Checkbox
@@ -228,8 +293,6 @@ namespace FileOrderer
 
         private void ApplySorted(IEnumerable<ListViewItem> sorted)
         {
-            // IMPORTANT: materialize BEFORE clearing the ListView,
-            // otherwise the deferred LINQ query will see an empty collection.
             var array = sorted.ToArray();
 
             listViewFiles.BeginUpdate();
@@ -237,6 +300,101 @@ namespace FileOrderer
             listViewFiles.Items.AddRange(array);
             AutoSizeColumn();
             listViewFiles.EndUpdate();
+        }
+
+        // Context menu helpers
+
+        private ListViewItem? GetFirstSelectedItem()
+        {
+            if (listViewFiles.SelectedItems.Count == 0) return null;
+            return listViewFiles.SelectedItems[0];
+        }
+
+        private string? GetFirstSelectedPath()
+        {
+            var item = GetFirstSelectedItem();
+            if (item?.Tag is string p && !string.IsNullOrWhiteSpace(p))
+                return p;
+            return null;
+        }
+
+        private void contextMenuFiles_Opening(object sender, CancelEventArgs e)
+        {
+            var path = GetFirstSelectedPath();
+            if (path == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            bool exists = File.Exists(path);
+            menuOpenFile.Enabled = exists;
+            menuOpenFolder.Enabled = exists || Directory.Exists(Path.GetDirectoryName(path) ?? "");
+            menuCopyPath.Enabled = true;
+        }
+
+        private void menuOpenFile_Click(object sender, EventArgs e)
+        {
+            var path = GetFirstSelectedPath();
+            if (path == null || !File.Exists(path)) return;
+
+            try
+            {
+                Process.Start(new ProcessStartInfo(path)
+                {
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                // ignore
+            }
+        }
+
+        private void menuOpenFolder_Click(object sender, EventArgs e)
+        {
+            var path = GetFirstSelectedPath();
+            if (path == null) return;
+
+            var dir = Path.GetDirectoryName(path);
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return;
+
+            try
+            {
+                // Open Explorer with the file selected
+                Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"")
+                {
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                try
+                {
+                    Process.Start(new ProcessStartInfo(dir)
+                    {
+                        UseShellExecute = true
+                    });
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        private void menuCopyPath_Click(object sender, EventArgs e)
+        {
+            var path = GetFirstSelectedPath();
+            if (path == null) return;
+
+            try
+            {
+                Clipboard.SetText(path);
+            }
+            catch
+            {
+                // ignore
+            }
         }
     }
 }

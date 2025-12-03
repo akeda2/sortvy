@@ -15,11 +15,14 @@
         private System.Windows.Forms.Button buttonSortDateAsc;
         private System.Windows.Forms.Button buttonSortDateDesc;
         private System.Windows.Forms.CheckBox checkBoxShowFullPath;
+        private System.Windows.Forms.ContextMenuStrip contextMenuFiles;
+        private System.Windows.Forms.ToolStripMenuItem menuOpenFile;
+        private System.Windows.Forms.ToolStripMenuItem menuOpenFolder;
+        private System.Windows.Forms.ToolStripMenuItem menuCopyPath;
 
         /// <summary>
         /// Clean up any resources being used.
         /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -32,12 +35,9 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support; do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.listViewFiles = new System.Windows.Forms.ListView();
             this.columnHeaderName = new System.Windows.Forms.ColumnHeader();
             this.panelBottom = new System.Windows.Forms.Panel();
@@ -46,7 +46,12 @@
             this.buttonSortNameDesc = new System.Windows.Forms.Button();
             this.buttonSortNameAsc = new System.Windows.Forms.Button();
             this.checkBoxShowFullPath = new System.Windows.Forms.CheckBox();
+            this.contextMenuFiles = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.menuOpenFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuOpenFolder = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuCopyPath = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBottom.SuspendLayout();
+            this.contextMenuFiles.SuspendLayout();
             this.SuspendLayout();
             // 
             // listViewFiles
@@ -54,6 +59,7 @@
             this.listViewFiles.AllowDrop = true;
             this.listViewFiles.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeaderName});
+            this.listViewFiles.ContextMenuStrip = this.contextMenuFiles;
             this.listViewFiles.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listViewFiles.FullRowSelect = true;
             this.listViewFiles.HideSelection = false;
@@ -69,6 +75,7 @@
             this.listViewFiles.DragEnter += new System.Windows.Forms.DragEventHandler(this.listViewFiles_DragEnter);
             this.listViewFiles.DragOver += new System.Windows.Forms.DragEventHandler(this.listViewFiles_DragOver);
             this.listViewFiles.KeyDown += new System.Windows.Forms.KeyEventHandler(this.listViewFiles_KeyDown);
+            this.listViewFiles.MouseDown += new System.Windows.Forms.MouseEventHandler(this.listViewFiles_MouseDown);
             // 
             // columnHeaderName
             // 
@@ -140,15 +147,47 @@
             this.checkBoxShowFullPath.UseVisualStyleBackColor = true;
             this.checkBoxShowFullPath.CheckedChanged += new System.EventHandler(this.checkBoxShowFullPath_CheckedChanged);
             // 
+            // contextMenuFiles
+            // 
+            this.contextMenuFiles.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuOpenFile,
+            this.menuOpenFolder,
+            this.menuCopyPath});
+            this.contextMenuFiles.Name = "contextMenuFiles";
+            this.contextMenuFiles.Size = new System.Drawing.Size(205, 70);
+            this.contextMenuFiles.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuFiles_Opening);
+            // 
+            // menuOpenFile
+            // 
+            this.menuOpenFile.Name = "menuOpenFile";
+            this.menuOpenFile.Size = new System.Drawing.Size(204, 22);
+            this.menuOpenFile.Text = "Open file";
+            this.menuOpenFile.Click += new System.EventHandler(this.menuOpenFile_Click);
+            // 
+            // menuOpenFolder
+            // 
+            this.menuOpenFolder.Name = "menuOpenFolder";
+            this.menuOpenFolder.Size = new System.Drawing.Size(204, 22);
+            this.menuOpenFolder.Text = "Open containing folder";
+            this.menuOpenFolder.Click += new System.EventHandler(this.menuOpenFolder_Click);
+            // 
+            // menuCopyPath
+            // 
+            this.menuCopyPath.Name = "menuCopyPath";
+            this.menuCopyPath.Size = new System.Drawing.Size(204, 22);
+            this.menuCopyPath.Text = "Copy full path";
+            this.menuCopyPath.Click += new System.EventHandler(this.menuCopyPath_Click);
+            // 
             // MainForm
             // 
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.listViewFiles);
             this.Controls.Add(this.panelBottom);
             this.Name = "MainForm";
-            this.Text = "File Orderer";
+            this.Text = "sortvy";
             this.panelBottom.ResumeLayout(false);
             this.panelBottom.PerformLayout();
+            this.contextMenuFiles.ResumeLayout(false);
             this.ResumeLayout(false);
         }
 
