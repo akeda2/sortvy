@@ -154,27 +154,27 @@
             this.menuOpenFolder,
             this.menuCopyPath});
             this.contextMenuFiles.Name = "contextMenuFiles";
-            this.contextMenuFiles.Size = new System.Drawing.Size(181, 70);
+            this.contextMenuFiles.Size = new System.Drawing.Size(205, 70);
             this.contextMenuFiles.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuFiles_Opening);
             // 
             // menuOpenFile
             // 
             this.menuOpenFile.Name = "menuOpenFile";
-            this.menuOpenFile.Size = new System.Drawing.Size(180, 22);
+            this.menuOpenFile.Size = new System.Drawing.Size(204, 22);
             this.menuOpenFile.Text = "Open file";
             this.menuOpenFile.Click += new System.EventHandler(this.menuOpenFile_Click);
             // 
             // menuOpenFolder
             // 
             this.menuOpenFolder.Name = "menuOpenFolder";
-            this.menuOpenFolder.Size = new System.Drawing.Size(180, 22);
+            this.menuOpenFolder.Size = new System.Drawing.Size(204, 22);
             this.menuOpenFolder.Text = "Open containing folder";
             this.menuOpenFolder.Click += new System.EventHandler(this.menuOpenFolder_Click);
             // 
             // menuCopyPath
             // 
             this.menuCopyPath.Name = "menuCopyPath";
-            this.menuCopyPath.Size = new System.Drawing.Size(180, 22);
+            this.menuCopyPath.Size = new System.Drawing.Size(204, 22);
             this.menuCopyPath.Text = "Copy full path";
             this.menuCopyPath.Click += new System.EventHandler(this.menuCopyPath_Click);
             // 
@@ -184,7 +184,7 @@
             this.Controls.Add(this.listViewFiles);
             this.Controls.Add(this.panelBottom);
             this.Name = "MainForm";
-            this.Text = "File Orderer";
+            this.Text = "sortvy";
             this.panelBottom.ResumeLayout(false);
             this.panelBottom.PerformLayout();
             this.contextMenuFiles.ResumeLayout(false);

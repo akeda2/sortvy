@@ -17,10 +17,28 @@ namespace FileOrderer
         // Holds the items for the current internal drag, instead of putting them in DataObject
         private static ListViewItem[]? _draggedItems;
 
+        // Files passed on the command line
+        private readonly string[]? _startupFiles;
+
         public MainForm()
         {
             InitializeComponent();
-            this.Load += (_, __) => AutoSizeColumn();
+            this.Load += MainForm_Load;
+        }
+
+        public MainForm(string[]? startupFiles) : this()
+        {
+            _startupFiles = startupFiles;
+        }
+
+        private void MainForm_Load(object? sender, EventArgs e)
+        {
+            AutoSizeColumn();
+
+            if (_startupFiles != null && _startupFiles.Length > 0)
+            {
+                AddFiles(_startupFiles);
+            }
         }
 
         // Column sizing
