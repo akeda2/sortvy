@@ -371,7 +371,7 @@ namespace FileOrderer
 
             var path = GetFirstSelectedPath();
             // Removing from list does not require a valid path
-            menuRemove.Enabled = listViewFiles.SelectedItems.Count > 0;
+            menuRemove.Enabled = true;
 
             if (path == null)
             {
