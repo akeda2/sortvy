@@ -2,27 +2,21 @@
 {
     partial class MainForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         private System.Windows.Forms.ListView listViewFiles;
         private System.Windows.Forms.ColumnHeader columnHeaderName;
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Button buttonSortNameAsc;
-        private System.Windows.Forms.Button buttonSortNameDesc;
         private System.Windows.Forms.Button buttonSortDateAsc;
-        private System.Windows.Forms.Button buttonSortDateDesc;
+        private System.Windows.Forms.Button buttonReverse;
+        private System.Windows.Forms.Button buttonClear;
         private System.Windows.Forms.CheckBox checkBoxShowFullPath;
         private System.Windows.Forms.ContextMenuStrip contextMenuFiles;
         private System.Windows.Forms.ToolStripMenuItem menuOpenFile;
         private System.Windows.Forms.ToolStripMenuItem menuOpenFolder;
         private System.Windows.Forms.ToolStripMenuItem menuCopyPath;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -41,9 +35,9 @@
             this.listViewFiles = new System.Windows.Forms.ListView();
             this.columnHeaderName = new System.Windows.Forms.ColumnHeader();
             this.panelBottom = new System.Windows.Forms.Panel();
-            this.buttonSortDateDesc = new System.Windows.Forms.Button();
+            this.buttonClear = new System.Windows.Forms.Button();
+            this.buttonReverse = new System.Windows.Forms.Button();
             this.buttonSortDateAsc = new System.Windows.Forms.Button();
-            this.buttonSortNameDesc = new System.Windows.Forms.Button();
             this.buttonSortNameAsc = new System.Windows.Forms.Button();
             this.checkBoxShowFullPath = new System.Windows.Forms.CheckBox();
             this.contextMenuFiles = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -84,9 +78,9 @@
             // 
             // panelBottom
             // 
-            this.panelBottom.Controls.Add(this.buttonSortDateDesc);
+            this.panelBottom.Controls.Add(this.buttonClear);
+            this.panelBottom.Controls.Add(this.buttonReverse);
             this.panelBottom.Controls.Add(this.buttonSortDateAsc);
-            this.panelBottom.Controls.Add(this.buttonSortNameDesc);
             this.panelBottom.Controls.Add(this.buttonSortNameAsc);
             this.panelBottom.Controls.Add(this.checkBoxShowFullPath);
             this.panelBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -95,41 +89,41 @@
             this.panelBottom.Size = new System.Drawing.Size(800, 35);
             this.panelBottom.TabIndex = 1;
             // 
-            // buttonSortDateDesc
+            // buttonClear
             // 
-            this.buttonSortDateDesc.Location = new System.Drawing.Point(386, 6);
-            this.buttonSortDateDesc.Name = "buttonSortDateDesc";
-            this.buttonSortDateDesc.Size = new System.Drawing.Size(132, 23);
-            this.buttonSortDateDesc.TabIndex = 4;
-            this.buttonSortDateDesc.Text = "Date (new→old)";
-            this.buttonSortDateDesc.UseVisualStyleBackColor = true;
-            this.buttonSortDateDesc.Click += new System.EventHandler(this.buttonSortDateDesc_Click);
+            this.buttonClear.Location = new System.Drawing.Point(366, 6);
+            this.buttonClear.Name = "buttonClear";
+            this.buttonClear.Size = new System.Drawing.Size(90, 23);
+            this.buttonClear.TabIndex = 4;
+            this.buttonClear.Text = "Clear list";
+            this.buttonClear.UseVisualStyleBackColor = true;
+            this.buttonClear.Click += new System.EventHandler(this.buttonClear_Click);
+            // 
+            // buttonReverse
+            // 
+            this.buttonReverse.Location = new System.Drawing.Point(270, 6);
+            this.buttonReverse.Name = "buttonReverse";
+            this.buttonReverse.Size = new System.Drawing.Size(90, 23);
+            this.buttonReverse.TabIndex = 3;
+            this.buttonReverse.Text = "Reverse order";
+            this.buttonReverse.UseVisualStyleBackColor = true;
+            this.buttonReverse.Click += new System.EventHandler(this.buttonReverse_Click);
             // 
             // buttonSortDateAsc
             // 
-            this.buttonSortDateAsc.Location = new System.Drawing.Point(248, 6);
+            this.buttonSortDateAsc.Location = new System.Drawing.Point(142, 6);
             this.buttonSortDateAsc.Name = "buttonSortDateAsc";
-            this.buttonSortDateAsc.Size = new System.Drawing.Size(132, 23);
-            this.buttonSortDateAsc.TabIndex = 3;
+            this.buttonSortDateAsc.Size = new System.Drawing.Size(122, 23);
+            this.buttonSortDateAsc.TabIndex = 2;
             this.buttonSortDateAsc.Text = "Date (old→new)";
             this.buttonSortDateAsc.UseVisualStyleBackColor = true;
             this.buttonSortDateAsc.Click += new System.EventHandler(this.buttonSortDateAsc_Click);
-            // 
-            // buttonSortNameDesc
-            // 
-            this.buttonSortNameDesc.Location = new System.Drawing.Point(130, 6);
-            this.buttonSortNameDesc.Name = "buttonSortNameDesc";
-            this.buttonSortNameDesc.Size = new System.Drawing.Size(112, 23);
-            this.buttonSortNameDesc.TabIndex = 2;
-            this.buttonSortNameDesc.Text = "Name (Z→A)";
-            this.buttonSortNameDesc.UseVisualStyleBackColor = true;
-            this.buttonSortNameDesc.Click += new System.EventHandler(this.buttonSortNameDesc_Click);
             // 
             // buttonSortNameAsc
             // 
             this.buttonSortNameAsc.Location = new System.Drawing.Point(12, 6);
             this.buttonSortNameAsc.Name = "buttonSortNameAsc";
-            this.buttonSortNameAsc.Size = new System.Drawing.Size(112, 23);
+            this.buttonSortNameAsc.Size = new System.Drawing.Size(124, 23);
             this.buttonSortNameAsc.TabIndex = 1;
             this.buttonSortNameAsc.Text = "Name (A→Z)";
             this.buttonSortNameAsc.UseVisualStyleBackColor = true;
