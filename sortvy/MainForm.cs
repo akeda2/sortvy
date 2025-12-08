@@ -230,36 +230,35 @@ namespace FileOrderer
             UpdateAllItemTexts();
         }
 
-        // Sorting buttons
+        // Sorting / reverse / clear buttons
 
         private void buttonSortNameAsc_Click(object sender, EventArgs e) =>
-            SortByName(ascending: true);
-
-        private void buttonSortNameDesc_Click(object sender, EventArgs e) =>
-            SortByName(ascending: false);
+            SortByName();
 
         private void buttonSortDateAsc_Click(object sender, EventArgs e) =>
-            SortByDate(ascending: true);
+            SortByDate();
 
-        private void buttonSortDateDesc_Click(object sender, EventArgs e) =>
-            SortByDate(ascending: false);
+        private void buttonReverse_Click(object sender, EventArgs e) =>
+            ReverseCurrentOrder();
 
-        private void SortByName(bool ascending)
+        private void buttonClear_Click(object sender, EventArgs e)
         {
-            var items = ascending
-                ? listViewFiles.Items
-                    .Cast<ListViewItem>()
-                    .OrderBy(i => Path.GetFileName(i.Tag as string ?? string.Empty),
-                             StringComparer.CurrentCultureIgnoreCase)
-                : listViewFiles.Items
-                    .Cast<ListViewItem>()
-                    .OrderByDescending(i => Path.GetFileName(i.Tag as string ?? string.Empty),
-                                       StringComparer.CurrentCultureIgnoreCase);
+            listViewFiles.BeginUpdate();
+            listViewFiles.Items.Clear();
+            listViewFiles.EndUpdate();
+        }
+
+        private void SortByName()
+        {
+            var items = listViewFiles.Items
+                .Cast<ListViewItem>()
+                .OrderBy(i => Path.GetFileName(i.Tag as string ?? string.Empty),
+                         StringComparer.CurrentCultureIgnoreCase);
 
             ApplySorted(items);
         }
 
-        private void SortByDate(bool ascending)
+        private void SortByDate()
         {
             Func<ListViewItem, DateTime> getTime = i =>
             {
@@ -276,17 +275,20 @@ namespace FileOrderer
                 }
             };
 
-            var items = ascending
-                ? listViewFiles.Items
-                    .Cast<ListViewItem>()
-                    .OrderBy(getTime)
-                    .ThenBy(i => Path.GetFileName(i.Tag as string ?? string.Empty),
-                            StringComparer.CurrentCultureIgnoreCase)
-                : listViewFiles.Items
-                    .Cast<ListViewItem>()
-                    .OrderByDescending(getTime)
-                    .ThenByDescending(i => Path.GetFileName(i.Tag as string ?? string.Empty),
-                                      StringComparer.CurrentCultureIgnoreCase);
+            var items = listViewFiles.Items
+                .Cast<ListViewItem>()
+                .OrderBy(getTime)
+                .ThenBy(i => Path.GetFileName(i.Tag as string ?? string.Empty),
+                        StringComparer.CurrentCultureIgnoreCase);
+
+            ApplySorted(items);
+        }
+
+        private void ReverseCurrentOrder()
+        {
+            var items = listViewFiles.Items
+                .Cast<ListViewItem>()
+                .Reverse();
 
             ApplySorted(items);
         }
