@@ -13,6 +13,7 @@
         private System.Windows.Forms.Button buttonClear;
         private System.Windows.Forms.CheckBox checkBoxShowFullPath;
         private System.Windows.Forms.ContextMenuStrip contextMenuFiles;
+        private System.Windows.Forms.ToolStripMenuItem menuRemove;
         private System.Windows.Forms.ToolStripMenuItem menuOpenFile;
         private System.Windows.Forms.ToolStripMenuItem menuOpenFolder;
         private System.Windows.Forms.ToolStripMenuItem menuCopyPath;
@@ -41,6 +42,7 @@
             this.buttonSortNameAsc = new System.Windows.Forms.Button();
             this.checkBoxShowFullPath = new System.Windows.Forms.CheckBox();
             this.contextMenuFiles = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.menuRemove = new System.Windows.Forms.ToolStripMenuItem();
             this.menuOpenFile = new System.Windows.Forms.ToolStripMenuItem();
             this.menuOpenFolder = new System.Windows.Forms.ToolStripMenuItem();
             this.menuCopyPath = new System.Windows.Forms.ToolStripMenuItem();
@@ -144,12 +146,20 @@
             // contextMenuFiles
             // 
             this.contextMenuFiles.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuRemove,
             this.menuOpenFile,
             this.menuOpenFolder,
             this.menuCopyPath});
             this.contextMenuFiles.Name = "contextMenuFiles";
-            this.contextMenuFiles.Size = new System.Drawing.Size(205, 70);
+            this.contextMenuFiles.Size = new System.Drawing.Size(205, 92);
             this.contextMenuFiles.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuFiles_Opening);
+            // 
+            // menuRemove
+            // 
+            this.menuRemove.Name = "menuRemove";
+            this.menuRemove.Size = new System.Drawing.Size(204, 22);
+            this.menuRemove.Text = "Remove from list";
+            this.menuRemove.Click += new System.EventHandler(this.menuRemove_Click);
             // 
             // menuOpenFile
             // 

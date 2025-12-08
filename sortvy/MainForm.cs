@@ -14,7 +14,7 @@ namespace FileOrderer
         private const string ReorderFormat = "FileOrderer-ReorderItems";
         private bool showFullPath = false;
 
-        // Holds the items for the current internal drag, instead of putting them in DataObject
+        // Holds the items for the current internal drag (per process)
         private static ListViewItem[]? _draggedItems;
 
         // Files passed on the command line
@@ -66,13 +66,13 @@ namespace FileOrderer
             listViewFiles.EndUpdate();
         }
 
-        // Drag & drop (internal + external)
+        // Drag & drop (internal + external, including between instances)
 
         private void listViewFiles_ItemDrag(object sender, ItemDragEventArgs e)
         {
             if (listViewFiles.SelectedItems.Count == 0) return;
 
-            // Store dragged items in a static field, not in the DataObject
+            // Store dragged items in a static field in this process
             _draggedItems = listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray();
 
             var paths = new StringCollection();
@@ -90,25 +90,31 @@ namespace FileOrderer
 
             var data = new DataObject();
 
-            // Only store a simple marker in the DataObject for internal reordering.
+            // Marker for internal reordering within this process
             data.SetData(ReorderFormat, true);
 
-            // External drop still uses FileDrop
+            // External drop still uses FileDrop (other apps / other sortvy instance)
             data.SetFileDropList(paths);
 
             DoDragDrop(data, DragDropEffects.Move | DragDropEffects.Copy);
-
-            // Drag finished; _draggedItems will be overwritten next time.
         }
 
         private void listViewFiles_DragEnter(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(ReorderFormat))
+            // Internal drag in this process
+            if (e.Data.GetDataPresent(ReorderFormat) && _draggedItems != null)
+            {
                 e.Effect = DragDropEffects.Move;
+            }
+            // External FileDrop (Explorer or another sortvy process)
             else if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
                 e.Effect = DragDropEffects.Copy;
+            }
             else
+            {
                 e.Effect = DragDropEffects.None;
+            }
         }
 
         private void listViewFiles_DragOver(object sender, DragEventArgs e) =>
@@ -116,24 +122,24 @@ namespace FileOrderer
 
         private void listViewFiles_DragDrop(object sender, DragEventArgs e)
         {
-            // Internal reordering
-            if (e.Data.GetDataPresent(ReorderFormat))
+            // Internal reordering (only if we actually have dragged items in this process)
+            if (e.Data.GetDataPresent(ReorderFormat) && _draggedItems != null)
             {
-                if (_draggedItems != null)
-                {
-                    PerformInternalReorder(e, _draggedItems);
-                }
+                PerformInternalReorder(e, _draggedItems);
                 _draggedItems = null;
                 return;
             }
 
-            // External files dragged in (from Explorer)
+            // External files dragged in (Explorer, or another sortvy instance via FileDrop)
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
             {
                 var files = e.Data.GetData(DataFormats.FileDrop) as string[];
                 if (files != null)
                     AddFiles(files);
             }
+
+            // Clear internal state in any case
+            _draggedItems = null;
         }
 
         private void PerformInternalReorder(DragEventArgs e, ListViewItem[] dragged)
@@ -199,12 +205,30 @@ namespace FileOrderer
 
         private void listViewFiles_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.Delete) return;
+            // Ctrl+A: select all
+            if (e.Control && e.KeyCode == Keys.A)
+            {
+                listViewFiles.BeginUpdate();
+                try
+                {
+                    foreach (ListViewItem item in listViewFiles.Items)
+                        item.Selected = true;
+                }
+                finally
+                {
+                    listViewFiles.EndUpdate();
+                }
 
-            listViewFiles.BeginUpdate();
-            foreach (var item in listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray())
-                listViewFiles.Items.Remove(item);
-            listViewFiles.EndUpdate();
+                e.Handled = true;
+                return;
+            }
+
+            // Delete: remove selected
+            if (e.KeyCode == Keys.Delete)
+            {
+                RemoveSelectedItems();
+                e.Handled = true;
+            }
         }
 
         // Ensure right-click selects the item under cursor (Explorer-like)
@@ -320,12 +344,41 @@ namespace FileOrderer
             return null;
         }
 
+        private void RemoveSelectedItems()
+        {
+            if (listViewFiles.SelectedItems.Count == 0) return;
+
+            listViewFiles.BeginUpdate();
+            try
+            {
+                foreach (ListViewItem item in listViewFiles.SelectedItems.Cast<ListViewItem>().ToArray())
+                    listViewFiles.Items.Remove(item);
+            }
+            finally
+            {
+                listViewFiles.EndUpdate();
+            }
+        }
+
         private void contextMenuFiles_Opening(object sender, CancelEventArgs e)
         {
-            var path = GetFirstSelectedPath();
-            if (path == null)
+            // If nothing selected, do not show the menu
+            if (listViewFiles.SelectedItems.Count == 0)
             {
                 e.Cancel = true;
+                return;
+            }
+
+            var path = GetFirstSelectedPath();
+            // Removing from list does not require a valid path
+            menuRemove.Enabled = true;
+
+            if (path == null)
+            {
+                // No file path; disable file-based actions
+                menuOpenFile.Enabled = false;
+                menuOpenFolder.Enabled = false;
+                menuCopyPath.Enabled = false;
                 return;
             }
 
@@ -333,6 +386,11 @@ namespace FileOrderer
             menuOpenFile.Enabled = exists;
             menuOpenFolder.Enabled = exists || Directory.Exists(Path.GetDirectoryName(path) ?? "");
             menuCopyPath.Enabled = true;
+        }
+
+        private void menuRemove_Click(object sender, EventArgs e)
+        {
+            RemoveSelectedItems();
         }
 
         private void menuOpenFile_Click(object sender, EventArgs e)
