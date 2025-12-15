@@ -7,10 +7,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
 	  <PublishSingleFile>true</PublishSingleFile>
-	  <SelfContained>true</SelfContained>
-	  <!--<RuntimeIdentifier>win-x64</RuntimeIdentifier>-->
+	  <SelfContained>false</SelfContained>
+	  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
 	  <PublishTrimmed>false</PublishTrimmed>
-	  <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+	  <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
   </PropertyGroup>
 
 </Project>
