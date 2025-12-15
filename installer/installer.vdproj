@@ -90,6 +90,28 @@
         }
         "Folder"
         {
+            "{1525181F-901A-416C-8A58-119130FE478E}:_15D2C3EB12074AFCB0F1BF62CE760592"
+            {
+            "Name" = "8:#1918"
+            "AlwaysCreate" = "11:FALSE"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Property" = "8:PersonalFolder"
+                "Folders"
+                {
+                    "{9EF0B969-E518-4E46-987F-47570745A589}:_F0C851169F884A2E8056F88641FA655A"
+                    {
+                    "Name" = "8:sortvy"
+                    "AlwaysCreate" = "11:FALSE"
+                    "Condition" = "8:"
+                    "Transitive" = "11:FALSE"
+                    "Property" = "8:_F1C55AEA59704AB1AA43FDBB3AC7E275"
+                        "Folders"
+                        {
+                        }
+                    }
+                }
+            }
             "{1525181F-901A-416C-8A58-119130FE478E}:_1ED1E1DE10094CE082E586D05D7D9A78"
             {
             "Name" = "8:#1916"
@@ -141,7 +163,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:sortvy"
         "ProductCode" = "8:{EA7E964D-CA76-4F0C-9C04-4305ABD242D3}"
-        "PackageCode" = "8:{B49DD160-09CB-4F8F-A236-88E58C39F570}"
+        "PackageCode" = "8:{EB8E3243-3F4F-4774-BA06-84D5D64D426B}"
         "UpgradeCode" = "8:{232F8B66-26D0-4CFD-9C91-37B6666075F8}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
@@ -149,12 +171,12 @@
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
         "ProductVersion" = "8:1.0.0"
-        "Manufacturer" = "8:David Åkesson"
+        "Manufacturer" = "8:sortvy"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
         "Title" = "8:sortvy installer"
         "Subject" = "8:"
-        "ARPCONTACT" = "8:David Åkesson"
+        "ARPCONTACT" = "8:akeda2"
         "Keywords" = "8:"
         "ARPCOMMENTS" = "8:Sortvy - Sorting view for drag and drop"
         "ARPURLINFOABOUT" = "8:https://github.com/akeda2/sortvy"
@@ -225,6 +247,100 @@
                             "Transitive" = "11:FALSE"
                                 "Keys"
                                 {
+                                }
+                                "Values"
+                                {
+                                }
+                            }
+                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_BE5EB8F7E76B4B31A0E651820EAE1567"
+                            {
+                            "Name" = "8:Classes"
+                            "Condition" = "8:"
+                            "AlwaysCreate" = "11:FALSE"
+                            "DeleteAtUninstall" = "11:FALSE"
+                            "Transitive" = "11:FALSE"
+                                "Keys"
+                                {
+                                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_6E91AD917CFA40B3A6E92713167AEBF5"
+                                    {
+                                    "Name" = "8:*"
+                                    "Condition" = "8:"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "DeleteAtUninstall" = "11:FALSE"
+                                    "Transitive" = "11:FALSE"
+                                        "Keys"
+                                        {
+                                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_3BD4A2165C174110A75369D293F45247"
+                                            {
+                                            "Name" = "8:shell"
+                                            "Condition" = "8:"
+                                            "AlwaysCreate" = "11:FALSE"
+                                            "DeleteAtUninstall" = "11:FALSE"
+                                            "Transitive" = "11:FALSE"
+                                                "Keys"
+                                                {
+                                                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_2197741EDD60457B9B9C20C43286295D"
+                                                    {
+                                                    "Name" = "8:sortvy"
+                                                    "Condition" = "8:"
+                                                    "AlwaysCreate" = "11:FALSE"
+                                                    "DeleteAtUninstall" = "11:FALSE"
+                                                    "Transitive" = "11:FALSE"
+                                                        "Keys"
+                                                        {
+                                                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_3ABFA93BD7E24EA7A7D2D46E7D778F5A"
+                                                            {
+                                                            "Name" = "8:command"
+                                                            "Condition" = "8:"
+                                                            "AlwaysCreate" = "11:FALSE"
+                                                            "DeleteAtUninstall" = "11:FALSE"
+                                                            "Transitive" = "11:FALSE"
+                                                                "Keys"
+                                                                {
+                                                                }
+                                                                "Values"
+                                                                {
+                                                                    "{ADCFDA98-8FDD-45E4-90BC-E3D20B029870}:_D95A42B250694666B117758419788022"
+                                                                    {
+                                                                    "Name" = "8:(Default)"
+                                                                    "Condition" = "8:"
+                                                                    "Transitive" = "11:FALSE"
+                                                                    "ValueTypes" = "3:1"
+                                                                    "Value" = "8:\"[TARGETDIR]sortvy.exe\" \"%V\""
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        "Values"
+                                                        {
+                                                            "{ADCFDA98-8FDD-45E4-90BC-E3D20B029870}:_231F3B703883493BA47B52543BD74D3C"
+                                                            {
+                                                            "Name" = "8:(Default)"
+                                                            "Condition" = "8:"
+                                                            "Transitive" = "11:FALSE"
+                                                            "ValueTypes" = "3:1"
+                                                            "Value" = "8:Open in sortvy"
+                                                            }
+                                                            "{ADCFDA98-8FDD-45E4-90BC-E3D20B029870}:_6C945DCB6A1D41C9BDD5589EB2A0ED46"
+                                                            {
+                                                            "Name" = "8:Icon"
+                                                            "Condition" = "8:"
+                                                            "Transitive" = "11:FALSE"
+                                                            "ValueTypes" = "3:1"
+                                                            "Value" = "8:\"[TARGETDIR]sortvy.exe\""
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                "Values"
+                                                {
+                                                }
+                                            }
+                                        }
+                                        "Values"
+                                        {
+                                        }
+                                    }
                                 }
                                 "Values"
                                 {
@@ -665,7 +781,7 @@
             "SourcePath" = "8:..\\sortvy\\bin\\Release\\net8.0-windows\\win-x64\\publish\\sortvy.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
-            "Folder" = "8:_2466E81D3A034767B0A96C357B799D18"
+            "Folder" = "8:_F0C851169F884A2E8056F88641FA655A"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
